@@ -201,6 +201,8 @@ export function currentPresets(p: MiddlewareParams & { toolName: ToolName; tiles
       // funes.world's splats and a few others. Out of Open data since 2026-12-23, in World.
       { id: 'agg-open-nc', label: '🧩 Open, non-commercial — Creative Commons NC / ND scans (Open Heritage 3D, funes.world…)', type: 'mesh', url: agg('set=open-nc&nest=geodetic') },
       // Interiors, building models, objects, homes and scans under 20 m: kept apart from the sites and cities, in no other set.
+      // FEMA's point clouds and meshes of disaster areas, 2020 to 2024 (public domain; in Open data and World since 2026-12-26)
+      { id: 'agg-disasters', label: '🧩 Disasters — FEMA point clouds and meshes after hurricanes, floods, tornadoes and wildfires (2020–2024)', type: 'pointcloud', url: agg('set=disasters&nest=geodetic') },
       { id: 'agg-small-scans', label: '🧩 Small scans — interiors, building models, objects, homes, scans under 20 m', type: 'mesh', url: agg('set=small-scans&nest=geodetic') },
       // Eleven scans under open licences, one or more per inhabited continent: what the /world page shows.
       { id: 'agg-world-sampler', label: '🧩 World sampler — a few open scans on every inhabited continent', type: 'pointcloud', url: agg('set=world-sampler&nest=geodetic') },

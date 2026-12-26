@@ -166,3 +166,17 @@ Without it, licence unknown went from 4,828 to 4,765.
 To bring a works survey back, add its name to `RESTORE` and run `node round3.mjs --write`, then the three statistics
 scripts. To accept a publisher's terms, add a row to `SITE3` or `HOSTS` in `org-terms.mjs`, run `node org-terms.mjs`
 (it needs `work/org-items`), then `round3.mjs --write`.
+
+## Rounds 4 to 6 (2026-12-26)
+
+Run in order, each after the one before: `node round4.mjs --write`, `node round5.mjs --write`, `node round6.mjs --write`.
+Each decides on the files of the commit before it (`BEFORE5`, `BEFORE6`…), so a second run changes nothing; `REVIEW.md`
+puts the latest round on top.
+
+| File | What |
+|---|---|
+| `round4.mjs` | regional flags (629, narrowed by round 5), licences from the organisations' open-data portals, Madrid's tunnels and works dropped |
+| `round5.mjs` | regional narrowed to national and state-wide lidar and coarse region-wide surveys (39), Madrid's strips of lidar tiles dropped, Capelle aan den IJssel to `restricted-meshes`; `fema-houston.md` |
+| `round6.mjs` | PG&E's Diablo Canyon / San Simeon coast survey flagged regional; FEMA's event datasets moved to the new set `disasters` (234, each with its `event`), 6 test flights dropped |
+| `regional.jsonl` | every entry flagged `regional` and why (round 5's 39, round 6's 1) |
+| `fema-missions.jsonl` | FEMA's 240 entries: the mission each item's summary names and the item's creation date (public item fields, no owner), read by `round6.mjs` |

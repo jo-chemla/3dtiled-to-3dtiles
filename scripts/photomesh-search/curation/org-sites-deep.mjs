@@ -14,7 +14,7 @@ import { work, args, getJson, pool, strip, readSet, isAgol } from './lib.mjs';
 import { orgIdOf } from './agol-orgs.mjs';
 import { licenceClass } from '../../../packages/tile-server/aggregate-licence.js';
 
-const OPEN = ['cities', 'photomeshes-world', 'esri-sites', 'buildings-3d', 'plateau', 'esri-3d', 'heritage-meshes', 'openheritage3d', 'splats-world', 'japan-pointclouds', 'pointclouds-world', 'esri-pointclouds', 'esri-pointclouds-intensity', 'lidar-usa', 'funes', 'small-scans'];
+const OPEN = ['cities', 'photomeshes-world', 'esri-sites', 'buildings-3d', 'plateau', 'esri-3d', 'heritage-meshes', 'openheritage3d', 'splats-world', 'japan-pointclouds', 'pointclouds-world', 'esri-pointclouds', 'esri-pointclouds-intensity', 'lidar-usa', 'funes', 'small-scans', 'disasters'];
 const NAMED = /creative\s*commons|\bCC[- ]?(BY|0|ZERO)\b|open government licen[cs]e|\bOGL\b|licence ouverte|etalab|datenlizenz|dl-de|public domain|dominio p[úu]blico|domaine public|gemeinfrei|\bPDDL\b|\bODbL\b|政府標準利用規約|公共データ利用規約|クリエイティブ・コモンズ|政府資料開放授權|all rights reserved|tous droits réservés|todos los derechos reservados|alle rechte vorbehalten|non[- ]commercial|without (prior )?(written )?permission|free of charge|no restrictions? on|freely (use|available|reuse)|libre(ment)? (de |r[ée]utilis)/i;
 const PAGE = /terms|licen|legal|about|data|open|aviso|mentions|condi|nutzung|impressum|利用|規約|著作/i;
 const count = new Map();

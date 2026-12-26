@@ -1312,6 +1312,11 @@ try {
  * restricted-meshes): no licence rule takes those, so they are in `world` (which has no licence rule) and its size
  * halves and `world-all` only. No entry is copied: these are rules on the one file.
  *
+ * `disasters` (since 2026-12-26) holds FEMA's point clouds and meshes of disaster areas (hurricanes, floods, tornadoes,
+ * wildfires, 2020 to 2024: Civil Air Patrol imagery processed with Site Scan), each entry with its `event` (name, date,
+ * mission), moved out of pointclouds-world, esri-pointclouds and the mesh sets by round6.mjs. US federal government
+ * works (public domain in the United States), so listed with the open sets: `open` and `world` take them.
+ *
  * `lidar-usa` (USGS 3DEP projects and NOAA Digital Coast data sets under 50 km, public domain and NOAA open data, one
  * EPT each) and `lidar-usa-regional` (the same two archives' surveys of 50 km and more) are open data, but regional
  * lidar: since 2026-12-25 both are blankets like `flai`, in none of `open`, `open-nc`, `licence-unknown`, `world` and
@@ -1332,7 +1337,7 @@ try {
  * `world-all` keep them, and so does each set served alone. The flags are written by
  * scripts/photomesh-search/curation/round4.mjs and narrowed by round5.mjs, with the list of every flagged entry and why (regional.jsonl).
  */
-const OPEN_SETS = ['cities', 'photomeshes-world', 'esri-sites', 'buildings-3d', 'plateau', 'esri-3d', 'heritage-meshes', 'openheritage3d', 'splats-world', 'japan-pointclouds', 'pointclouds-world', 'esri-pointclouds', 'esri-pointclouds-intensity', 'funes', 'small-scans'];
+const OPEN_SETS = ['cities', 'photomeshes-world', 'esri-sites', 'buildings-3d', 'plateau', 'esri-3d', 'heritage-meshes', 'openheritage3d', 'splats-world', 'japan-pointclouds', 'pointclouds-world', 'esri-pointclouds', 'esri-pointclouds-intensity', 'funes', 'small-scans', 'disasters'];
 // open data kept out of `open` and `world` for their extent: country-wide and regional lidar (see above); `world-all` adds them
 const BLANKET_SETS = ['flai', 'lidar-usa', 'lidar-usa-regional'];
 // the US lidar blankets, which `open-regional` adds to `open`
@@ -1363,7 +1368,7 @@ export const DEMO_SETS = {
   },
   /** Every dataset from outside Iconem whose source states an open licence or grant (the small scans' open ones included): the demo app's "Open data" pill. */
   open: {
-    label: 'Open data — RESOURCES.md + national/city photomeshes, worldwide city photomeshes, ArcGIS single-site meshes, Gaussian-splat tilesets, colour point clouds (Japan, worldwide, ArcGIS single surveys), ArcGIS lidar without colour (intensity or classes), 3D buildings, PLATEAU textured city models, Esri meshes, heritage meshes, Open Heritage 3D (its CC BY scans); datasets under a non-commercial licence (open-nc) or whose licence states nothing (licence-unknown), the lidar blankets (flai, US lidar) and the national and state-wide lidar blocks (regional entries) left out',
+    label: 'Open data — RESOURCES.md + national/city photomeshes, worldwide city photomeshes, ArcGIS single-site meshes, Gaussian-splat tilesets, colour point clouds (Japan, worldwide, ArcGIS single surveys), ArcGIS lidar without colour (intensity or classes), 3D buildings, PLATEAU textured city models, Esri meshes, heritage meshes, Open Heritage 3D (its CC BY scans), FEMA’s disaster-area point clouds and meshes; datasets under a non-commercial licence (open-nc) or whose licence states nothing (licence-unknown), the lidar blankets (flai, US lidar) and the national and state-wide lidar blocks (regional entries) left out',
     urls: OPEN_DATA.map((d) => d.url),
     entries: OPEN_DATA,
     include: OPEN_SETS,
@@ -1398,7 +1403,7 @@ export const DEMO_SETS = {
   },
   /** Everything committed at once — the "one endpoint, heterogeneous sources, whole planet" pitch. */
   world: {
-    label: 'World — every committed dataset: Open data + open non-commercial (CC NC/ND) + licence unknown + small scans + vendor demo meshes + vendor point clouds and splats + restricted meshes + Aerometrex + Vexcel; the lidar blankets and the regional lidar entries left out (world-all)',
+    label: 'World — every committed dataset: Open data + open non-commercial (CC NC/ND) + licence unknown + small scans + disasters + vendor demo meshes + vendor point clouds and splats + restricted meshes + Aerometrex + Vexcel; the lidar blankets and the regional lidar entries left out (world-all)',
     urls: OPEN_DATA.map((d) => d.url),
     entries: OPEN_DATA,
     // Aerometrex's US city previews come from the committed manifest (proxied, with its attribution)

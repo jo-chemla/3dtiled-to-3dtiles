@@ -135,6 +135,26 @@ test('the committed sets: every entry of the open sets is open, CC NC/ND or unkn
   assert.ok(read('restricted-meshes').entries.some((e) => /Kassel 3D-Mesh 2024/.test(e.name)) && !read('photomeshes-world').entries.some((e) => /Kassel 3D-Mesh 2024/.test(e.name)), 'Kassel moved to restricted-meshes');
 });
 
+test('disasters (round 6, 2026-12-26): FEMA’s event point clouds and meshes, open, each with its event, in no other set', () => {
+  const dir = new URL('./aggregate-sets/', import.meta.url);
+  const read = (name) => JSON.parse(readFileSync(new URL(`${name}.json`, dir), 'utf8'));
+  const list = read('disasters').entries;
+  assert.ok(list.length > 200);
+  for (const k of ['open', 'world', 'world-all', 'open-regional']) assert.equal(DEMO_SETS[k].include.filter((x) => x === 'disasters').length, 1, `${k} reads disasters once`);
+  for (const e of list) {
+    assert.match(e.provider, /^FEMA\b/, e.name);
+    assert.equal(licenceClass(e.licence), 'open', `${e.name}: ${e.licence}`);
+    assert.ok(e.event?.name && /^\d{4}(-\d\d){0,2}$/.test(e.event.date), `${e.name} has an event with a date`);
+    assert.ok(!e.regional, `${e.name} is not flagged regional`);
+  }
+  assert.ok(!list.some((e) => /Test 1733 Images|GoPro Hi Res Test/.test(e.name)), 'the test flights are dropped');
+  const urls = new Set(list.map((e) => e.url));
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.json') && x !== 'disasters.json')) {
+    const j = JSON.parse(readFileSync(new URL(f, dir), 'utf8'));
+    for (const e of j.entries ?? []) assert.ok(!urls.has(e.url) && !/^FEMA\b/.test(e.provider ?? ''), `${f}: "${e.name}" is FEMA's, it belongs to disasters`);
+  }
+});
+
 test('"no open licence" is a restricting term, not a grant', () => {
   assert.equal(licenceClass('© Nearmap; published by the City of Mesa, no open licence.'), 'restricted');
   assert.equal(licenceClass('Open data: no legal encumbrances on use or reuse'), 'open');

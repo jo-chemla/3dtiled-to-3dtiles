@@ -1,4 +1,58 @@
-# Review of the aggregate sets: round 5 (2026-12-26), then rounds 4 to 1
+# Review of the aggregate sets: round 6 (2026-12-26), then rounds 5 to 1
+
+Written by `round6.mjs`. Round 6 starts from the sets and lists of commit 381ac609 (round 5).
+
+- `disasters.json`: a new set, 234 entries; their moves are in `moves.jsonl` (`to: "disasters"`, round 6).
+- `drops.jsonl`, `regional.jsonl`: round 6's rows carry `round: 6`.
+
+## Round 6: regional
+
+- PG&E Diablo Canyon / San Simeon coast 2013 lidar — NOAA Digital Coast colour EPT (pointclouds-world): PG&E’s 2013 lidar of the San Luis Obispo coast (Diablo Canyon to San Simeon, 125 km long, about 12 points/m² counted): too coarse for its extent (the owner’s decision, round 6)
+
+Liechtenstein's national lidar (about 21 points/m²) stays unflagged.
+
+## Round 6: disasters
+
+FEMA's 240 entries are Civil Air Patrol flights after a disaster, processed with Site Scan for
+ArcGIS: photogrammetric point clouds and meshes (RGB, no lidar intensity). Each item names its mission in its summary
+("produced by Site Scan during CAP_-_Hur_Ian_Sept_2022"); `fema-missions.jsonl` keeps that name and the item's
+creation date, and each entry of `disasters.json` has an `event`: its name and date (the event's month, or day), and the
+mission. The entries keep their licence text, a US federal government work (public domain in the United States),
+so `disasters` is listed with the open sets: `open` and `world` take them (licence classes: open 234).
+
+| event | date | mission | point clouds | meshes | moved from |
+|---|---|---|--:|--:|---|
+| Nashville tornado | 2020-03-03 | – | 0 | 1 | photomeshes-world 1 |
+| Dixie Fire burn area (the fire of 2021, flown in July 2022) | 2021-07 | CAP_-_Testing_CA | 12 | 8 | esri-pointclouds 12, photomeshes-world 8 |
+| Polk County tornado (Livingston, Texas) | 2022 | Polk_County_Tornado | 1 | 1 | esri-pointclouds 1, esri-sites 1 |
+| Eastern Kentucky floods | 2022-07 | CAP_-_KY_Flooding_July_2022 | 37 | 0 | esri-pointclouds 36, pointclouds-world 1 |
+| Hurricane Fiona (Puerto Rico) | 2022-09 | CAP_-_TS_Fiona_Sept_2022 | 24 | 0 | pointclouds-world 18, esri-pointclouds 6 |
+| Hurricane Ian (Florida) | 2022-09 | CAP_-_Hur_Ian_Sept_2022 | 69 | 0 | esri-pointclouds 48, pointclouds-world 21 |
+| Hurricane Nicole (Florida) | 2022-11 | CAP_-_TS_Nicole_Nov_2022 | 2 | 0 | esri-pointclouds 2 |
+| California winter storms and floods | 2023-01 | CAP_-_CA_Storms_Jan_2023 | 22 | 0 | esri-pointclouds 11, pointclouds-world 11 |
+| PEMA river survey, Pennsylvania (a training flight) | 2023-05 | CAP_-_Training | 2 | 0 | pointclouds-world 2 |
+| Maui wildfires | 2023-08 | CAP_-_HI_Wildfires_Aug_2023 | 1 | 0 | pointclouds-world 1 |
+| Pennsylvania storms (York and Lancaster counties) | 2023-08 | CAP_-_PA_Storms_Aug_2023 | 6 | 0 | esri-pointclouds 6 |
+| Tropical Storm Hilary (Coachella Valley) | 2023-08 | CAP_-_Hur_Hilary_Aug_2023 | 1 | 0 | esri-pointclouds 1 |
+| Hurricane Lee (Puerto Rico and St Croix, before landfall) | 2023-09 | CAP_-_Hur_Lee_Sep_2023 | 21 | 0 | pointclouds-world 15, esri-pointclouds 6 |
+| Tornadoes of 26–28 April 2024 (Nebraska, Iowa, Oklahoma) | 2024-04 | CAP_-_Spring_Storms_2024 | 13 | 0 | esri-pointclouds 9, pointclouds-world 3, esri-pointclouds-intensity 1 |
+| Southeast Texas floods (San Jacinto River, Lake Houston) | 2024-05 | CAP_-_Spring_Storms_2024 | 10 | 0 | esri-pointclouds 6, pointclouds-world 4 |
+| Bartlesville and Barnsdall tornado (Oklahoma) | 2024-05-06 | CAP_-_Spring_Storms_2024 | 3 | 0 | pointclouds-world 2, esri-pointclouds 1 |
+
+Dropped, 6 tests:
+
+- Vacaville — Test 1733 Images Part 1-3D Mesh SLPK (photomeshes-world): FEMA: a test flight (“Test 1733 Images”, Vacaville) in the mission CAP_-_Testing_CA, not an event (round 6)
+- Vacaville — Test 1733 Images Part 2-3D Mesh SLPK (photomeshes-world): FEMA: a test flight (“Test 1733 Images”, Vacaville) in the mission CAP_-_Testing_CA, not an event (round 6)
+- Vacaville — Test 1733 Images-3D Mesh SLPK (photomeshes-world): FEMA: a test flight (“Test 1733 Images”, Vacaville) in the mission CAP_-_Testing_CA, not an event (round 6)
+- Marengo — GoPro Hi Res Test Point Cloud (esri-pointclouds): FEMA: a camera test (“GoPro Hi Res Test”) in the mission CAP_-_Training, not an event (round 6)
+- Vacaville — Test 1733 Images Part 1-Point Cloud (esri-pointclouds): FEMA: a test flight (“Test 1733 Images”, Vacaville) in the mission CAP_-_Testing_CA, not an event (round 6)
+- Vacaville — Test 1733 Images Part 2-Point Cloud (esri-pointclouds): FEMA: a test flight (“Test 1733 Images”, Vacaville) in the mission CAP_-_Testing_CA, not an event (round 6)
+
+The Dixie Fire burn area was flown in the mission "CAP_-_Testing_CA" and the PEMA river survey in "CAP_-_Training",
+but both cover a real area and stay. Livingston's "Rocky Creek" layers are the mission "Polk_County_Tornado", not a
+test: they stay.
+
+## Rounds 5 to 1, as round5.mjs wrote them on 2026-12-26
 
 Written by `round5.mjs`. Round 5 starts from the sets and lists of commit ffcd2573 (round 4).
 

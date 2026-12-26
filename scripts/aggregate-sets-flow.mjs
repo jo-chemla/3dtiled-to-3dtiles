@@ -38,10 +38,10 @@ const SECTION = {
   opendata: 'cities', cities: 'cities', 'photomeshes-world': 'cities', 'esri-3d': 'cities', 'esri-sites': 'cities',
   'buildings-3d': 'buildings', plateau: 'buildings', 'heritage-meshes': 'heritage', openheritage3d: 'heritage',
   'japan-pointclouds': 'pointclouds', 'pointclouds-world': 'pointclouds', 'esri-pointclouds': 'pointclouds', 'esri-pointclouds-intensity': 'pointclouds', 'splats-world': 'splats',
-  'vendor-meshes': 'vendor', 'vendor-scans': 'vendor', aerometrex: 'vendor', vexcel: 'vendor', 'restricted-meshes': 'restricted', funes: 'splats', 'small-scans': 'small',
+  'vendor-meshes': 'vendor', 'vendor-scans': 'vendor', aerometrex: 'vendor', vexcel: 'vendor', 'restricted-meshes': 'restricted', funes: 'splats', 'small-scans': 'small', disasters: 'disasters',
 };
 const SECTIONS = [['cities', 'Cities'], ['buildings', 'Buildings'], ['heritage', 'Heritage'], ['pointclouds', 'Point clouds'],
-  ['splats', 'Splats'], ['small', 'Small scans'], ['vendor', 'Vendor demos'], ['restricted', 'Restricted']];
+  ['splats', 'Splats'], ['disasters', 'Disasters'], ['small', 'Small scans'], ['vendor', 'Vendor demos'], ['restricted', 'Restricted']];
 const LEAF_OF_SET = { 'esri-sites': 'esri', 'esri-3d': 'esri' };
 
 /** A vendor demo's vendor, from its provider text: the platform or company, not the account that published it. */

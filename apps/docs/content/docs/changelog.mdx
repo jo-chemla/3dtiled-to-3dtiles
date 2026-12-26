@@ -8,6 +8,13 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added — 2026-12-26 (disasters set; legacy I3S fixes, round 6)
+
+- Aggregate sets: new `disasters` set, 234 FEMA / Civil Air Patrol Site Scan flights (224 point clouds, 10 meshes) after 16 events from 2020 to 2024 (hurricanes Ian, Fiona and Lee, eastern Kentucky floods, California storms, the Dixie Fire, 2024 tornadoes, Southeast Texas floods…), each with its event name, date and mission. Public domain (US federal works), so in `open`, `world`, `open-regional` and `world-all`. 6 test flights dropped.
+- Aggregate sets: PG&E's Diablo Canyon coast lidar (about 12 pts/m²) flagged regional.
+- Tile server: an I3S 1.6/1.7 layer with no `spatialReference` takes its CRS from `store.indexCRS`/`vertexCRS`, or WGS84 when its extent is in degrees (Vricon's Stockholm mesh now sits on Södermalm). Older I3S point-cloud layers name their node pages by first node (`nodepages/64`…): they were read only up to the first page and now load whole (about 51 layers).
+- Curation: a density table of the 599 city-, town- and county-wide lidar entries kept in open and world, by points per m².
+
 ### Changed — 2026-12-26 (regional lidar narrowed, round 5)
 
 - Aggregate sets: the `regional` flag now holds only national or state-wide lidar programmes and coarse region-wide surveys (39 entries: Slovenia's CLSS, AHN4 provinces, Connecticut and Delaware statewide, Grenada, Bizkaia's province PNOA, Oregon and Yakima consortium surveys, NOAA, DAERA and Scottish forestry coast and region surveys). Town-, city- and county-wide lidar (Tokyo, Shizuoka, Estonian towns, Strasbourg, Lille, Polish cities, Seattle, Houston…) is back in `open` and `world`.

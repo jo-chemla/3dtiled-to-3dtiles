@@ -420,7 +420,7 @@ function cell(r: Row, key: string): ReactNode {
 
 export const SECTIONS: Record<string, string> = {
   cities: 'Cities and urban photomeshes', buildings: 'Buildings', heritage: 'Heritage', pointclouds: 'Point clouds',
-  splats: 'Splats', vendor: 'Vendor demos', restricted: 'Restricted', small: 'Small scans',
+  splats: 'Splats', disasters: 'Disasters', vendor: 'Vendor demos', restricted: 'Restricted', small: 'Small scans',
 };
 const PAGE = 50;
 

@@ -233,7 +233,11 @@ const getCtx = memoizeAsync(async (url) => {
     return raster ? { name: raster.name, ext: raster.format.toLowerCase(), mimeType: RASTER_EXT[raster.format.toLowerCase()] } : null;
   }
 
-  const nodesPerPage = sl.nodePages?.nodesPerPage ?? sl.store?.index?.nodesPerPage ?? 64;
+  const nodesPerPage = sl.nodePages?.nodesPerPage ?? sl.store?.index?.nodesPerPage ?? sl.store?.index?.nodePerIndexBlock ?? 64;
+  // A point-cloud layer of I3S 1.x (store.index.nodePerIndexBlock, no nodePages: Esri's MADRID_LiDAR, ThinLAS_TEO …) names
+  // each page by the index of its first node (nodepages/0, nodepages/64, …), not by its number: read as a number, every
+  // page after the first was a 404 and the tree stopped there.
+  const pageName = (p) => (!sl.nodePages && sl.store?.index?.nodePerIndexBlock != null ? p * nodesPerPage : p);
   const schema = sl.store?.defaultGeometrySchema || null;
   // A mesh node's geometry is laid out as the uncompressed buffer of ITS geometry definition says (position, normal,
   // uv0, color, uvRegion, in that order, the ones present), which need not match defaultGeometrySchema: Tallinn's LoD2
@@ -258,7 +262,7 @@ const getCtx = memoizeAsync(async (url) => {
     return geometries.get(d);
   };
   const sr = sl.spatialReference || sl.store?.spatialReference;
-  const wkid = sr?.latestWkid ?? sr?.wkid;
+  const wkid = i3sLayerWkid(sl);
   // WGS84 and the geographic datums within a metre or so of it (CGCS2000, ETRS89, GDA94/2020, NAD83, JGD2011, …)
   const isGeographic = [4326, 4490, 4258, 4283, 7844, 4269, 6668, 4612].includes(wkid);
   // Metres per unit of a layer in degrees: 1, but for the few that name a vertical CRS in feet (a projected one: below).
@@ -293,7 +297,7 @@ const getCtx = memoizeAsync(async (url) => {
     // missing page with HTTP 200 and an ArcGIS error envelope (`{error:{code:404}}`): a page with no `nodes` is empty.
     const page = (p) => {
       if (!pages.has(p)) {
-        const read = getFile(`nodepages/${p}.json`).then(parse).then((pg) => {
+        const read = getFile(`nodepages/${pageName(p)}.json`).then(parse).then((pg) => {
           const list = Array.isArray(pg.nodes) ? pg.nodes : [];
           addNodes({ nodes: list, first: p * nodesPerPage });
           return list.length;
@@ -419,6 +423,30 @@ export function i3sTileAttributes(ctx, asked) {
 // never below 1 km), in the units the OBB uses: metres for a geographic layer, CRS units for a projected one.
 const M_PER_DEG = 111320;
 /** The largest half-size a node of this layer may have, or null when the layer states no usable extent. */
+/**
+ * The CRS code of a scene layer: its `spatialReference` (wkid, latestWkid). An I3S 1.6 / 1.7 layer may have none and
+ * name its CRS in `store.indexCRS` / `store.vertexCRS` instead ("http://www.opengis.net/def/crs/EPSG/0/4326": Vricon's
+ * Stockholm mesh); a layer that names it nowhere but whose `store.extent` is in degrees (a span of a degree or less,
+ * longitudes and latitudes in range, not whole numbers) is read as WGS84 lon/lat. undefined: a local frame.
+ */
+export function i3sLayerWkid(sl) {
+  const sr = sl?.spatialReference || sl?.store?.spatialReference;
+  const w = sr?.latestWkid ?? sr?.wkid;
+  if (w) return w;
+  for (const c of [sl?.store?.indexCRS, sl?.store?.vertexCRS]) {
+    const m = /EPSG\/0\/(\d+)\b|EPSG:+(\d+)\b/i.exec(String(c ?? ''));
+    if (m) return Number(m[1] ?? m[2]);
+  }
+  const e = sl?.store?.extent;
+  if (Array.isArray(e) && e.length === 4 && e.every(Number.isFinite)) {
+    const [x0, y0, x1, y1] = e;
+    const inRange = [x0, x1].every((x) => Math.abs(x) <= 180) && [y0, y1].every((y) => Math.abs(y) <= 90);
+    const span = Math.max(x1 - x0, y1 - y0);
+    if (inRange && x1 > x0 && y1 > y0 && span <= 1 && !e.every(Number.isInteger)) return 4326;
+  }
+  return undefined;
+}
+
 export function i3sObbCap(sl, isGeographic) {
   let ext = sl?.store?.extent;
   if (!(Array.isArray(ext) && ext.length >= 4) && sl?.fullExtent) { const f = sl.fullExtent; ext = [f.xmin, f.ymin, f.xmax, f.ymax]; }

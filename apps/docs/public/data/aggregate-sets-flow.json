@@ -1,16 +1,16 @@
 {
- "generatedAt": "2026-12-26T08:03:38.717Z",
+ "generatedAt": "2026-12-26T13:12:42.676Z",
  "splitKm": 50,
  "totals": {
-  "world-all": 11682,
-  "world": 8453,
-  "world-small": 8349,
-  "world-large": 104,
+  "world-all": 11676,
+  "world": 8446,
+  "world-small": 8343,
+  "world-large": 103,
   "flai": 113,
   "lidar-usa": 841,
   "lidar-usa-regional": 2236,
-  "regional": 39,
-  "open": 1993,
+  "regional": 40,
+  "open": 1986,
   "licence-unknown": 4542,
   "non-open": 1918
  },
@@ -18,14 +18,14 @@
   {
    "id": "world-all",
    "column": 0,
-   "value": 11682,
+   "value": 11676,
    "group": "world",
    "set": true
   },
   {
    "id": "world-small",
    "column": 1,
-   "value": 8349,
+   "value": 8343,
    "group": "world",
    "set": true,
    "sub": "< 50 km",
@@ -33,15 +33,15 @@
    "breakdown": [
     [
      "esri-sites",
-     2610
+     2609
     ],
     [
      "photomeshes-world",
-     1180
+     1168
     ],
     [
      "esri-pointclouds",
-     1108
+     960
     ],
     [
      "vendor-meshes",
@@ -53,7 +53,7 @@
     ],
     [
      "esri-pointclouds-intensity",
-     401
+     400
     ],
     [
      "vendor-scans",
@@ -64,16 +64,20 @@
      313
     ],
     [
-     "pointclouds-world",
-     274
-    ],
-    [
      "small-scans",
      264
     ],
     [
      "restricted-meshes",
      238
+    ],
+    [
+     "disasters",
+     234
+    ],
+    [
+     "pointclouds-world",
+     196
     ],
     [
      "splats-world",
@@ -116,7 +120,7 @@
   {
    "id": "world-large",
    "column": 1,
-   "value": 104,
+   "value": 103,
    "group": "world",
    "set": true,
    "sub": "≥ 50 km",
@@ -132,7 +136,7 @@
     ],
     [
      "pointclouds-world",
-     12
+     11
     ],
     [
      "japan-pointclouds",
@@ -202,7 +206,7 @@
   {
    "id": "regional",
    "column": 1,
-   "value": 39,
+   "value": 40,
    "group": "extra",
    "sub": "Regional lidar of the other sets — national and state-wide blocks",
    "note": "entries flagged regional (Slovenia’s CLSS, AHN provinces, Connecticut and Delaware statewide lidar…): in world-all, and in open-regional when open"
@@ -210,7 +214,7 @@
   {
    "id": "open",
    "column": 2,
-   "value": 1993,
+   "value": 1986,
    "group": "open",
    "set": true
   },
@@ -232,36 +236,36 @@
   {
    "id": "section:cities",
    "column": 3,
-   "value": 3874,
+   "value": 3861,
    "group": "open",
    "label": "Cities"
   },
   {
    "id": "esri",
    "column": 4,
-   "value": 2612,
+   "value": 2611,
    "group": "unknown",
    "label": "Esri",
    "sub": "esri-sites + esri-3d",
    "breakdown": [
     [
      "esri-sites",
-     2610
+     2609
     ],
     [
      "esri-3d",
      2
     ]
    ],
-   "note": "482 open, 2,120 licence unknown, 10 non-commercial or no-derivatives"
+   "note": "481 open, 2,120 licence unknown, 10 non-commercial or no-derivatives"
   },
   {
    "id": "photomeshes-world",
    "column": 4,
-   "value": 1196,
+   "value": 1184,
    "group": "unknown",
    "set": true,
-   "note": "444 open, 752 licence unknown"
+   "note": "432 open, 752 licence unknown"
   },
   {
    "id": "cities",
@@ -327,33 +331,33 @@
   {
    "id": "section:pointclouds",
    "column": 3,
-   "value": 1916,
+   "value": 1688,
    "group": "open",
    "label": "Point clouds"
   },
   {
    "id": "esri-pointclouds",
    "column": 4,
-   "value": 1113,
+   "value": 965,
    "group": "unknown",
    "set": true,
-   "note": "322 open, 789 licence unknown, 2 non-commercial or no-derivatives"
+   "note": "174 open, 789 licence unknown, 2 non-commercial or no-derivatives"
   },
   {
    "id": "esri-pointclouds-intensity",
    "column": 4,
-   "value": 408,
+   "value": 407,
    "group": "unknown",
    "set": true,
-   "note": "28 open, 380 licence unknown"
+   "note": "27 open, 380 licence unknown"
   },
   {
    "id": "pointclouds-world",
    "column": 4,
-   "value": 286,
+   "value": 207,
    "group": "unknown",
    "set": true,
-   "note": "138 open, 148 licence unknown"
+   "note": "59 open, 148 licence unknown"
   },
   {
    "id": "japan-pointclouds",
@@ -384,6 +388,20 @@
    "group": "non-open",
    "set": true,
    "note": "0 open, 2 non-commercial or no-derivatives"
+  },
+  {
+   "id": "section:disasters",
+   "column": 3,
+   "value": 234,
+   "group": "open",
+   "label": "Disasters"
+  },
+  {
+   "id": "disasters",
+   "column": 4,
+   "value": 234,
+   "group": "open",
+   "set": true
   },
   {
    "id": "section:small",
@@ -515,13 +533,13 @@
   {
    "source": "world-all",
    "target": "world-small",
-   "value": 8349,
+   "value": 8343,
    "group": "world"
   },
   {
    "source": "world-all",
    "target": "world-large",
-   "value": 104,
+   "value": 103,
    "group": "world"
   },
   {
@@ -545,13 +563,13 @@
   {
    "source": "world-all",
    "target": "regional",
-   "value": 39,
+   "value": 40,
    "group": "extra"
   },
   {
    "source": "world-small",
    "target": "open",
-   "value": 1946,
+   "value": 1940,
    "group": "open"
   },
   {
@@ -569,7 +587,7 @@
   {
    "source": "world-large",
    "target": "open",
-   "value": 47,
+   "value": 46,
    "group": "open"
   },
   {
@@ -587,7 +605,7 @@
   {
    "source": "open",
    "target": "section:cities",
-   "value": 976,
+   "value": 963,
    "group": "open"
   },
   {
@@ -605,13 +623,13 @@
   {
    "source": "section:cities",
    "target": "esri",
-   "value": 2612,
+   "value": 2611,
    "group": "unknown"
   },
   {
    "source": "section:cities",
    "target": "photomeshes-world",
-   "value": 1196,
+   "value": 1184,
    "group": "unknown"
   },
   {
@@ -683,7 +701,7 @@
   {
    "source": "open",
    "target": "section:pointclouds",
-   "value": 597,
+   "value": 369,
    "group": "open"
   },
   {
@@ -701,19 +719,19 @@
   {
    "source": "section:pointclouds",
    "target": "esri-pointclouds",
-   "value": 1113,
+   "value": 965,
    "group": "unknown"
   },
   {
    "source": "section:pointclouds",
    "target": "esri-pointclouds-intensity",
-   "value": 408,
+   "value": 407,
    "group": "unknown"
   },
   {
    "source": "section:pointclouds",
    "target": "pointclouds-world",
-   "value": 286,
+   "value": 207,
    "group": "unknown"
   },
   {
@@ -751,6 +769,18 @@
    "target": "funes",
    "value": 2,
    "group": "non-open"
+  },
+  {
+   "source": "open",
+   "target": "section:disasters",
+   "value": 234,
+   "group": "open"
+  },
+  {
+   "source": "section:disasters",
+   "target": "disasters",
+   "value": 234,
+   "group": "open"
   },
   {
    "source": "open",

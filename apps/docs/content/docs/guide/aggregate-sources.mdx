@@ -17,18 +17,18 @@ How these datasets were found: [Finding public photomeshes](/docs/guide/photomes
 
 ## World = open + licence unknown + non-open
 
-`world-all` holds all 11,683 of them, and `world` (8,454) all but `flai`, `lidar-usa` and `lidar-usa-regional`, the
+`world-all` holds all 11,677 of them, and `world` (8,447) all but `flai`, `lidar-usa` and `lidar-usa-regional`, the
 three sets of country-wide and regional lidar that would lie over everything else (`lidar-usa`, the 841 US surveys
-under 50 km, joined them on 2026-12-25: until then it was in `open` and `world`), and the 39 entries of the other
+under 50 km, joined them on 2026-12-25: until then it was in `open` and `world`), and the 40 entries of the other
 sets flagged `regional` since 2026-12-26: blocks of a national or state-wide lidar programme (Slovenia's CLSS, AHN4
 provinces, the Connecticut and Delaware statewide lidar…) and coarse region-wide surveys (a few points per m² over
-thousands of km²). Town-, city- and county-wide lidar stays in `world` and `open`. `open-regional` is `open` with the
-3,077 US surveys of both and the 8 open regional entries. Since
-2026-12-24 `world` and `world-all` count the 264 `small-scans` (below). These tables count Vexcel's 10, which need a
-key, and not the nine `opendata` datasets: the server's `world` and `world-all` hold 8,453 and 11,682 (8,565 and
+thousands of km², and PG&E's 125 km of the San Luis Obispo coast at about 12). Town-, city- and county-wide lidar stays in `world` and `open`. `open-regional` is `open` with the
+3,077 US surveys of both and the 9 open regional entries. Since
+2026-12-24 `world` and `world-all` count the 264 `small-scans` (below), and since 2026-12-26 the 234 `disasters`. These tables count Vexcel's 10, which need a
+key, and not the nine `opendata` datasets: the server's `world` and `world-all` hold 8,446 and 11,676 (8,565 and
 11,755 on 2026-12-25). The datasets of `world` are in three licence classes:
 
-- **Open** (`open`, 1,984; 1,702 on 2026-12-25, 2,543 with `lidar-usa` until then): the datasets of the open sets with a stated open licence or grant (CC0, CC BY, CC BY-SA,
+- **Open** (`open`, 1,977; 1,702 on 2026-12-25, 2,543 with `lidar-usa` until then): the datasets of the open sets with a stated open licence or grant (CC0, CC BY, CC BY-SA,
   DL-DE, Etalab, OGL, PDDL, public domain, a US federal work, "free to use"…), read on the item, in the terms its
   organisation gives for all its data, in the publisher's own 3D viewer or on its record of that model in the national
   open-data catalogue. ODbL alone does not count as open. It also holds the nine `opendata` datasets,
@@ -51,13 +51,14 @@ The review of 2026-12-22 removed 3,575 entries not worth showing (works surveys,
 and the one of 2026-12-23 settled the 3,681 it had kept in doubt: 2,766 more removed, mostly unnamed drone surveys
 and extracts of one lidar class. The one of 2026-12-24 found a licence for 66 entries of unknown licence in their
 publishers' portals, viewers and catalogue records (63 open, 3 restricted), and put 29 works surveys back that are
-real sites. The ones of 2026-12-26 flagged 39 regional entries (the fourth had flagged 629; the fifth kept
-only the national and state-wide blocks and the coarse region-wide surveys), counted 294 entries of unknown licence open by
+real sites. The ones of 2026-12-26 flagged 40 regional entries (the fourth had flagged 629; the fifth kept
+only the national and state-wide blocks and the coarse region-wide surveys, the sixth added PG&E's coast survey), counted 294 entries of unknown licence open by
 their organisation's open-data portal licence (Saitama 103 and Madrid 31 by the owner's decision; Brest 86,
 Oberösterreich 14, Xunta de Galicia 13, Tallinn 10, German cities, Nice, Šiauliai, Klimadatastyrelsen and others
 because their portal states an open licence for all their data unless said otherwise), and dropped 67 of Madrid's
 tunnels, street corridors and engineering works, 4 strips of its lidar tiles and 2 road layers Saitama marked
-deleted; Capelle aan den IJssel's point cloud moved to `restricted-meshes`. The rules are on
+deleted; Capelle aan den IJssel's point cloud moved to `restricted-meshes`. The sixth moved FEMA's 234 disaster-area
+point clouds and meshes to a set of their own, `disasters` (below), and dropped 6 of its test flights. The rules are on
 [Finding public photomeshes](/docs/guide/photomesh-search#review-of-2026-12-22-licence-and-relevance).
 
 The diagram reads from the biggest set down. `world-all` splits into `world-small` and `world-large` (footprint under
@@ -125,6 +126,18 @@ filter and *Not stated* in the *Licence* one.
 ### Splats
 
 <SourcesSection section="splats" />
+
+### Disasters
+
+`disasters` (234, since 2026-12-26): FEMA's point clouds (224) and meshes (10) of disaster areas, 16 events from 2020
+to 2024: hurricanes Ian, Fiona, Lee and Nicole, the Eastern Kentucky and Southeast Texas floods, California's winter
+storms, tornadoes in Nebraska, Iowa, Oklahoma, Texas and Nashville, the Dixie Fire's burn area, the Maui wildfires…
+Civil Air Patrol flew them a few days after each event and FEMA processed the images with Site Scan for ArcGIS:
+photogrammetric clouds (colour, no lidar intensity) of about 3 points per m². Each entry has an `event` (its name, its
+date and the mission its item names). US federal government works, public domain in the United States: in `open` and
+`world`.
+
+<SourcesSection section="disasters" />
 
 ## Non-open
 
